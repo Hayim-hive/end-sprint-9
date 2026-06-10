@@ -75,8 +75,9 @@ func main() {
 	var wg sync.WaitGroup
 
 	// 4. Собираем числа из каналов outs
-	wg.Add(5)
+
 	for i, ch := range outs {
+		wg.Add(1)
 		go func(index int, ch <-chan int64) {
 			defer wg.Done()
 			for num := range ch {
